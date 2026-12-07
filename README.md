@@ -58,7 +58,7 @@ Try: "Make an email signature for acme.com." To save it as a team template, add 
 - **VS Code (GitHub Copilot)**: add a remote MCP server with type `http` and the URL above.
 - **Any other MCP client**: add a remote MCP server with the URL above and complete the browser sign-in.
 
-After connecting, the assistant should read the skill at [skills/syncsignature-admin/SKILL.md](skills/syncsignature-admin/SKILL.md) (also served at https://mcp.syncsignature.com/skills).
+After connecting, the assistant should read the skill at [skills/syncsignature-admin/SKILL.md](skills/syncsignature-admin/SKILL.md).
 
 ## Example requests
 
