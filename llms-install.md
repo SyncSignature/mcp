@@ -27,4 +27,4 @@ Transport: Streamable HTTP. Authentication: OAuth (sign in with your SyncSignatu
 
 No account yet? The public Email Signature Generator at https://generator.syncsignature.com/mcp needs no sign-in: add it as a remote MCP server (Streamable HTTP, no authentication) and ask for a signature for a company domain.
 
-After connecting, read https://mcp.syncsignature.com/skills before doing anything else.
+After connecting, follow the workflow in skills/syncsignature-admin/SKILL.md in this repository.
