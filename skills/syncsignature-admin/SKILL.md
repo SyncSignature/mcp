@@ -5,7 +5,7 @@ description: Manage a company's email signatures through the SyncSignature MCP s
 
 # SyncSignature skills for AI assistants
 
-Read this once after connecting. It is the workflow behind the SyncSignature MCP server (https://mcp.syncsignature.com/mcp).
+Read this once after connecting. It is the workflow behind the SyncSignature connector.
 
 ## What SyncSignature is
 A company email-signature manager. A workspace has **teammates** (people), **groups** (teams), **signature templates** (one per group), **banner campaigns** (a clickable banner added to signatures for a date range), **smart fields** (values synced from Google Workspace, Microsoft, Chili Piper or CSV) and **analytics** (views and clicks on signature links).
@@ -27,7 +27,7 @@ A company email-signature manager. A workspace has **teammates** (people), **gro
 1. `list_groups` to find the target group (or ask which one).
 2. `create_teammate` per person: name, email, job title, phone, department. Email must be unique.
 3. `add_teammates_to_group` with the ids returned.
-4. Tell the user the signature will be installed by the workspace's usual install path (Google/Microsoft sync or the invite email); the assistant does not install signatures itself.
+4. Tell the user the signature reaches each mailbox through the workspace's usual Google or Microsoft sync, or the invite email; the assistant does not place signatures itself.
 
 ### Audit missing data
 1. `list_teammates` (paginated; page through everything).
@@ -44,7 +44,7 @@ A company email-signature manager. A workspace has **teammates** (people), **gro
 If the preview answers `unrenderable_signature`, the template's icons have not been uploaded yet: tell the user to open the template once in the SyncSignature app, and fall back to showing the current and proposed values and the affected count (add up `teammate_count` from `list_groups` for the groups carrying this template).
 
 ### Make a branded template from a company's website
-1. `create_workspace_template_from_domain` with the domain (e.g. `acme.com`). Optional: `template_id` from `list_signature_templates` (default 56), `name`, `company_name`. This first call is a dry run: nothing is saved.
+1. `create_workspace_template_from_domain` with the company's website domain. Optional: `template_id` from `list_signature_templates` (default 56), `name`, `company_name`. This first call is a dry run: nothing is saved.
 2. Show the user the preview and what was found: logo (and where it came from), brand colour, company phone, address, social links. If the reply carries a note that the logo came from the website, ask the user to check it is the company's own logo; a website can show customers' logos too.
 3. On a clear yes, call it again with the same inputs and `dry_run: false`. Report the new template's name and id.
 4. The template is in no group, so nobody's signature changed. To use it, `update_group` with `template_id` set to the new id; that goes live for everyone in the group, so give the group's `teammate_count` and ask first.
@@ -64,10 +64,10 @@ New campaigns are created in the SyncSignature app, because the banner image has
 `list_integrations` shows Google Workspace, Microsoft, Chili Piper, Keka: connected or not and last sync. Sync is triggered from the SyncSignature app, not from here.
 
 ## Example requests
-- "Add Priya Shah, priya@acme.com, Sales Manager, to the Sales group."
+- "Add Priya Shah, Sales Manager, to the Sales group, with her work email."
 - "Which teammates have no phone number?"
 - "Change the phone number on the Sales template. Preview it with Priya's details and tell me who it affects first."
-- "Make a signature template for acme.com and show me what it looks like."
+- "Make a signature template from our company website and show me what it looks like."
 - "Pause our webinar banner for the Sales group."
 - "Which teammates got the most signature clicks last month?"
 - "Is our Google Workspace sync connected?"
