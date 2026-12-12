@@ -8,6 +8,8 @@
     "url": "https://syncsignature.com"
   },
   "homepage": "https://syncsignature.com/mcp/",
+  "documentationUrl": "https://syncsignature.com/docs/connect-ai-assistant-mcp/",
+  "supportUrl": "https://syncsignature.com/docs/how-to-contact-syncsignature-support-team/",
   "repository": "https://github.com/SyncSignature/mcp",
   "license": "MIT",
   "keywords": [
